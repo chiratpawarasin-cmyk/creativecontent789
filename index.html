@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>AdGenius Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>AdGenius Pro</h1>
+        
+        <!-- อัปโหลดรูป -->
+        <div class="upload-section">
+            <h3>อัปโหลดรูปสินค้า</h3>
+            <input type="file" id="imageUpload" accept="image/*">
+            <button onclick="processImage()">ประมวลผลรูป</button>
+        </div>
+
+        <!-- ฟอร์มข้อมูลสินค้า -->
+        <form id="productForm">
+            <input type="text" id="productName" placeholder="ชื่อสินค้า" required>
+            <textarea id="description" placeholder="รายละเอียดสินค้า" required></textarea>
+            <input type="text" id="background" placeholder="ฉากพื้นหลัง" required>
+            <input type="text" id="model" placeholder="นางแบบ/นายแบบ" required>
+            <select id="tone" required>
+                <option value="Serene">Serene</option>
+                <option value="Modern">Modern</option>
+                <option value="Elegant">Elegant</option>
+            </select>
+            <button type="button" onclick="generateAll()">สร้างคอนเทนต์</button>
+        </form>
+
+        <!-- ผลลัพธ์ -->
+        <div id="results">
+            <div class="result-section">
+                <h3>📝 แคปชั่น Facebook</h3>
+                <div id="captions"></div>
+            </div>
+            <div class="result-section">
+                <h3>🎥 Prompt Sora</h3>
+                <div id="soraPrompts"></div>
+            </div>
+            <div class="result-section">
+                <h3>🎙️ Script เสียงพูด</h3>
+                <textarea id="voiceScript"></textarea>
+                <button onclick="generateAudio()">พากษ์เสียง</button>
+                <audio id="audioPlayer" controls></audio>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
